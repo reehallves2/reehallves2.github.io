@@ -262,6 +262,9 @@ section{padding:48px 0}
 .galeria .foto.pol .views{display:inline-flex;align-items:center;gap:8px;margin-top:2px;font-style:normal;font:700 .82rem Poppins,sans-serif;color:#121212;align-self:flex-start}
 .galeria .foto.pol .views i{background:#b5e843;border-radius:50%;width:22px;height:22px;display:inline-flex;align-items:center;justify-content:center;font-size:.55rem;font-style:normal;padding-left:2px}
 .galeria .foto.pol .views span{background:none;padding:0;border-radius:0;color:#121212;font:inherit}
+.galeria .foto.pol .views.selo i{padding-left:0}
+.galeria .foto.pol .views.selo span b{background:linear-gradient(transparent 55%,#b5e843 55%);color:#121212;padding:0 2px}
+
 .galeria .foto.pol .views b{color:#e91e8c}
 </style>
 </head>
@@ -535,7 +538,7 @@ const trabalhos = [
   {nicho:["tech","casal"], titulo:"Keeta: Delivery de comida", img:"capas/keeta.jpg", video:"keeta.mp4"},
   {nicho:["tech","casal"], titulo:"GranaZen: App de finanças", img:"capas/granazen.jpg", video:"granazen.mp4"},
   {nicho:"beleza", titulo:"Neutrogena: Sun Fresh Bastão", pos:"center 28%", img:"capas/neutrogena.jpg", video:"neutrogena.mp4"},
-  {nicho:"bebidas", titulo:"Jurupinga Mix: Lançamento", img:"capas/jurupinga.jpg", video:"jurupinga.mp4"},
+  {nicho:"bebidas", titulo:"Jurupinga Mix: Lançamento", img:"capas/jurupinga.jpg", video:"jurupinga.mp4", selo:"A marca <b>voltou a me escolher</b>"},
   {nicho:"bebidas", titulo:"Jurupinga Mix: Verão na mala", img:"capas/jurupinga-verao.jpg", video:"jurupinga-verao.mp4"},
   {nicho:"tech", titulo:"Loomio: App de eventos", img:"capas/loomio.jpg", video:"loomio.mp4"},
   {nicho:"fitness", titulo:"Donna Carioca: Look Fitness", pos:"center 38%", img:"capas/donna-carioca-2.jpg", video:"donna-carioca-2.mp4"},
@@ -637,11 +640,11 @@ gal.addEventListener("click",e=>{const b=e.target.closest(".foto");if(!b)return;
 filtros.querySelector("button").click(); /* aplica a ordem especial do "todos" ao abrir a página */
 
 /* Videos em destaque: titulos exatos dos videos de "trabalhos" que aparecem na secao */
-const destaques = ["Nicephotos: Fotos reveladas","Neutrogena: Sun Fresh Bastão","Eudora - lançamento Ultra bond reset","Keeta: Delivery de comida"];
+const destaques = ["Nicephotos: Fotos reveladas","Neutrogena: Sun Fresh Bastão","Eudora - lançamento Ultra bond reset","Jurupinga Mix: Lançamento"];
 const dg = $("#destGal");
 dg.innerHTML = destaques.map(n=>trabalhos.find(t=>t.titulo===n)).filter(Boolean).map(t=>`
 <button type="button" class="foto pol" data-wide="" data-video="${t.video||""}" data-ig="${t.ig||""}" aria-label="Assistir: ${t.titulo}">
-  <i class="pi" style="background-image:url('${M(t.img)}');background-position:${t.pos||"center"}"></i><strong>${t.titulo}</strong><span>${[].concat(t.nicho).join(", ")}</span>${t.views?`<em class="views"><i>▶</i><span><b>${t.views}</b> visualizações</span></em>`:""}
+  <i class="pi" style="background-image:url('${M(t.img)}');background-position:${t.pos||"center"}"></i><strong>${t.titulo}</strong><span>${[].concat(t.nicho).join(", ")}</span>${t.views?`<em class="views"><i>▶</i><span><b>${t.views}</b> visualizações</span></em>`:""}${t.selo?`<em class="views selo"><i><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#121212" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 2l4 4-4 4"/><path d="M3 11V9a3 3 0 0 1 3-3h15"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v2a3 3 0 0 1-3 3H3"/></svg></i><span>${t.selo}</span></em>`:""}
 </button>`).join("");
 dg.addEventListener("click",e=>{const b=e.target.closest(".foto");if(!b)return;b.dataset.ig?abrirReel(b.dataset.ig):abrirVideo(b.dataset.video,b.dataset.wide);});
 
